@@ -1,0 +1,55 @@
+@if (isLoading) {
+  <app-loading class="flex justify-center"></app-loading>
+} @else if (hasError) {
+  <app-error-info
+    class="flex justify-center"
+    [message]="'profile.load_error' | translate"
+  ></app-error-info>
+} @else {
+  <section class="flex justify-center">
+    <div class="flex flex-col items-center justify-center gap-4">
+      <span class="material-icons text-6xl">account_circle</span>
+      <form class="flex flex-col gap-2" [formGroup]="profileForm">
+        <app-input
+          inputId="name"
+          [label]="'profile.name' | translate"
+          [placeholder]="'profile.name' | translate"
+          formControlName="name"
+          [ariaRequired]="true"
+          [errorMessage]="'profile.name_required' | translate"
+        />
+        <app-input
+          inputId="email"
+          [label]="'profile.email' | translate"
+          [placeholder]="'profile.email' | translate"
+          formControlName="email"
+          [ariaRequired]="true"
+          [errorMessage]="'profile.email_required' | translate"
+        />
+        <app-input
+          inputId="username"
+          [label]="'profile.username' | translate"
+          [placeholder]="'profile.username' | translate"
+          formControlName="username"
+          [isDisabled]="true"
+        />
+        <app-input
+          inputId="createdAt"
+          [label]="'profile.created_at' | translate"
+          [placeholder]="'profile.created_at' | translate"
+          formControlName="registeredDate"
+          [isDisabled]="true"
+        />
+        <div class="mt-4 flex flex-1">
+          <app-button
+            class="flex flex-1"
+            (onClick)="updateProfile()"
+            [label]="'profile.submit' | translate"
+            [isDisabled]="isUpdatingProfile"
+            [isLoading]="isUpdatingProfile"
+          ></app-button>
+        </div>
+      </form>
+    </div>
+  </section>
+}

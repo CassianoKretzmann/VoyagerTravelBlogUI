@@ -1,0 +1,9 @@
+@if (isLoading) {
+  <app-loading class="flex justify-center"></app-loading>
+} @else if (hasError) {
+  <app-error-info
+    [message]="'post_list.load_error' | translate"
+  ></app-error-info>
+} @else {
+  <app-post-list class="p-2 sm:p-0" [posts]="posts"></app-post-list>
+}

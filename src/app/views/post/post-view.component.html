@@ -1,0 +1,15 @@
+@if (isLoading) {
+  <app-loading class="flex justify-center"></app-loading>
+} @else if (hasError) {
+  <app-error-info
+    [message]="'post_item.load_error' | translate"
+  ></app-error-info>
+} @else {
+  <main class="grid gap-4">
+    <app-post-item [post]="post!"></app-post-item>
+    <app-comment-list
+      *ngIf="comments$ | async as comments"
+      [comments]="comments"
+    ></app-comment-list>
+  </main>
+}

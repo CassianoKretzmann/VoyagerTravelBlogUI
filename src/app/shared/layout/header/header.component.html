@@ -1,0 +1,76 @@
+<header class="flex items-center justify-between bg-slate-900 sm:px-14">
+  <nav
+    class="gap-4 py-4 text-sm font-semibold text-white sm:flex"
+    [attr.aria-label]="'header.links.section' | translate"
+  >
+    <ul class="items-center gap-4 sm:flex">
+      <li class="cursor-pointer">
+        <a
+          class="mx-4 sm:m-0"
+          routerLink="/"
+          [attr.aria-label]="'header.links.home_page' | translate"
+          >Voyager Travel Blog</a
+        >
+      </li>
+      <li class="cursor-pointer hover:bg-slate-500">
+        <a class="mx-4 sm:m-0" routerLink="/">{{
+          "header.links.recent_posts" | translate
+        }}</a>
+      </li>
+      <li class="cursor-pointer hover:bg-slate-500">
+        <a class="mx-4 sm:m-0" routerLink="/">{{
+          "header.links.relevant_posts" | translate
+        }}</a>
+      </li>
+    </ul>
+  </nav>
+  <div class="mr-4 flex flex-1 items-center justify-end">
+    <app-locale-switcher></app-locale-switcher>
+  </div>
+  @if (isUserAuthenticated) {
+    <nav
+      class="relative"
+      (click)="toggleDropdown()"
+      [attr.aria-label]="'header.user_menu.section' | translate"
+    >
+      <button
+        class="material-icons relative cursor-pointer text-white"
+        [attr.aria-label]="'header.user_menu.open_menu' | translate"
+      >
+        account_circle
+      </button>
+      <ul
+        *ngIf="isDropdownOpen"
+        class="absolute -right-0 mt-2 rounded-md bg-white py-1 shadow-lg ring-1 ring-black ring-opacity-5 sm:-right-6"
+      >
+        <li class="border-b">
+          <a
+            class="block py-2 pl-1 pr-10 text-sm text-gray-700 hover:bg-gray-100"
+            routerLink="/profile"
+            >{{ "header.user_menu.profile" | translate }}</a
+          >
+        </li>
+        <li>
+          <a
+            href="javascript:void(0)"
+            class="block py-2 pl-1 pr-10 text-sm text-red-700 hover:bg-gray-100"
+            (click)="logout()"
+            >{{ "header.user_menu.logout" | translate }}</a
+          >
+        </li>
+      </ul>
+    </nav>
+  } @else {
+    <nav [attr.aria-label]="'header.auth_menu.section' | translate">
+      <ol>
+        <li>
+          <a
+            class="cursor-pointer text-sm font-semibold text-white"
+            routerLink="/login"
+            >{{ "header.auth_menu.login" | translate }}</a
+          >
+        </li>
+      </ol>
+    </nav>
+  }
+</header>

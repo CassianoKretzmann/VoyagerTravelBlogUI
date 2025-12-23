@@ -1,0 +1,10 @@
+<select
+  (change)="changeLocale()"
+  [(ngModel)]="activeLocale"
+  class="flex justify-end"
+  [attr.aria-label]="'header.locale.label' | translate"
+>
+  <option *ngFor="let locale of locales" [value]="locale.code">
+    {{ locale.name }}
+  </option>
+</select>

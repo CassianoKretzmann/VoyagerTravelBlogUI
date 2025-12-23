@@ -1,0 +1,27 @@
+<article
+  class="grid gap-3 rounded-lg border border-gray-400 p-4"
+  aria-live="assertive"
+>
+  <h1 class="text-3xl font-semibold">{{ post.title }}</h1>
+  <hr />
+  <p>{{ post.content }}</p>
+  <div class="grid grid-cols-[auto_auto] justify-end gap-1">
+    <span class="self-center justify-self-end text-sm text-gray-600">{{
+      "post_item.posted_by" | translate
+    }}</span
+    ><span class="rounded bg-red-50 p-1 text-sm text-red-700">{{
+      post.userName
+    }}</span>
+    <p
+      class="col-span-2 justify-self-end text-xs italic text-gray-600"
+      [attr.aria-label]="
+        'post_item.posted_at'
+          | translate: { date: post.publishedAt | date: 'dd/MM/yy' }
+      "
+    >
+      <time [attr.datetime]="post.publishedAt">{{
+        post.publishedAt | date: "dd/MM/yy"
+      }}</time>
+    </p>
+  </div>
+</article>

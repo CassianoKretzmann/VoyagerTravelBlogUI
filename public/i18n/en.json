@@ -1,0 +1,67 @@
+{
+  "header": {
+    "links": {
+      "section": "Navigation links",
+      "recent_posts": "Recents",
+      "relevant_posts": "Relevants",
+      "home_page": "Home page"
+    },
+    "user_menu": {
+      "section": "User menu",
+      "open_menu": "Button that fires user menu",
+      "profile": "Profile",
+      "logout": "Logout"
+    },
+    "auth_menu": {
+      "section": "Register or login",
+      "login": "Login"
+    },
+    "locale": {
+      "label": "Select the site language"
+    }
+  },
+  "comment_list": {
+    "no_comments": "No comments yet.",
+    "single_comment": "1 Comment",
+    "many_comments": "{{count}} Comments"
+  },
+  "post_list": {
+    "load_error": "Error to load posts list"
+  },
+  "post_item": {
+    "posted_by": "Posted by",
+    "posted_at": "Posted at {{date}}",
+    "load_error": "Failed to load post"
+  },
+  "login": {
+    "section": "Login form",
+    "heading": "Login",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Submit",
+    "username_required": "Username is required",
+    "password_required": "Password is required",
+    "auth": {
+      "error": "Failed to login"
+    }
+  },
+  "profile": {
+    "name": "Name",
+    "email": "Email",
+    "username": "Username",
+    "created_at": "Created at",
+    "submit": "Save",
+    "name_required": "Name is required",
+    "email_required": "Email is required",
+    "updateSuccess": "Profile updated successfully",
+    "updateError": "Failed to update profile",
+    "load_error": "Error to load profile"
+  },
+  "footer": {
+    "copyright": "© 2020 All rights reserved."
+  },
+  "logout": {
+    "error": "Failed to logout",
+    "success": "Logout successful"
+  }
+}

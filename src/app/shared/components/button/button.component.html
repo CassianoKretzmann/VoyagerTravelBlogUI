@@ -1,0 +1,15 @@
+<button
+  [ngClass]="{
+    'bg-blue-200': isLoading,
+    'bg-blue-500': !isLoading,
+    'flex flex-1 items-center justify-center rounded border px-4 py-2 text-center text-lg font-semibold text-white disabled:bg-blue-200': true,
+  }"
+  [disabled]="isDisabled"
+  (click)="onClick.emit($event)"
+>
+  @if (isLoading) {
+    <app-loading></app-loading>
+  } @else {
+    {{ label }}
+  }
+</button>

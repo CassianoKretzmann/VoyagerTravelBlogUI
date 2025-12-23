@@ -1,0 +1,29 @@
+<section class="grid gap-3">
+  @if (comments.length > 0) {
+    <h2 class="text-2xl font-semibold">
+      {{
+        comments.length > 1
+          ? ("comment_list.many_comments"
+            | translate: { count: comments.length })
+          : ("comment_list.single_comment" | translate)
+      }}
+    </h2>
+  } @else {
+    <h2 class="text-2xl font-semibold">
+      {{ "comment_list.no_comments" | translate }}
+    </h2>
+  }
+  @for (comment of comments; track $index; let count = $count) {
+    <div>
+      <p>
+        {{ comment.content }}&nbsp;<span
+          class="inline-block rounded bg-red-50 p-1 text-sm text-red-700"
+          >{{ comment.userName }}</span
+        >
+      </p>
+    </div>
+    @if ($index < count - 1) {
+      <hr />
+    }
+  }
+</section>

@@ -1,0 +1,25 @@
+<div class="flex flex-1 flex-col">
+  @if (label) {
+    <label [for]="inputId">{{ label }}</label>
+  }
+  <input
+    class="rounded border px-2 py-2"
+    [id]="inputId"
+    [type]="type"
+    [attr.placeholder]="placeholder"
+    [attr.aria-required]="ariaRequired"
+    [formControl]="formControl"
+    [attr.aria-describedby]="errorId"
+    (blur)="onBlur()"
+  />
+  @if (hasError) {
+    <div
+      [id]="errorId"
+      class="mt-1 text-xs text-red-500"
+      role="alert"
+      aria-live="assertive"
+    >
+      {{ errorMessage }}
+    </div>
+  }
+</div>

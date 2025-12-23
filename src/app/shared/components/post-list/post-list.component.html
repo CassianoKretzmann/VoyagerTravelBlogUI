@@ -1,0 +1,28 @@
+<ol class="m-0 min-h-full gap-1 p-0">
+  @for (post of posts; track post.id; let index = $index) {
+    <li class="list__item grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+      <a
+        class="cursor-pointer visited:text-slate-500 hover:underline"
+        [routerLink]="['post', post.id]"
+        >{{ post.title }}</a
+      >
+      <div class="col-start-2 grid grid-cols-[auto_auto_1fr] gap-1">
+        <span
+          class="text-xs text-gray-600"
+          [attr.aria-label]="('post_item.posted_by' | translate) + ' ' + post.userName"
+          >{{ post.userName }} |</span
+        >
+        <span
+          class="text-xs text-gray-600"
+          [attr.aria-label]="
+            'post_item.posted_at' | translate: { date: post.publishedAt | date: 'dd/MM/yy' }
+          "
+        >
+          <time [attr.datetime]="post.publishedAt">{{
+            post.publishedAt | date: "dd/MM/yy"
+          }}</time>
+        </span>
+      </div>
+    </li>
+  }
+</ol>

@@ -1,0 +1,52 @@
+<main class="flex h-screen items-center justify-center bg-slate-100">
+  <div
+    class="flex w-96 flex-col gap-4 rounded-md border bg-white p-4 shadow-lg"
+  >
+    <h1 class="flex justify-center text-2xl">
+      {{ "login.heading" | translate }}
+    </h1>
+    <form
+      class="flex flex-col gap-4"
+      [attr.aria-label]="'login.section' | translate"
+      [formGroup]="loginForm"
+      (ngSubmit)="onSubmit()"
+    >
+      <app-input
+        inputId="username"
+        [label]="'login.username' | translate"
+        [placeholder]="'login.username' | translate"
+        formControlName="username"
+        [hasError]="
+          !!(
+            loginForm.controls['username'].errors?.['required'] &&
+            loginForm.controls['username'].touched
+          )
+        "
+        [ariaRequired]="true"
+        [errorMessage]="'login.username_required' | translate"
+      />
+      <app-input
+        inputId="password"
+        type="password"
+        [label]="'login.password' | translate"
+        [placeholder]="'login.password' | translate"
+        formControlName="password"
+        [ariaRequired]="true"
+        [hasError]="
+          !!(
+            loginForm.controls['password'].errors?.['required'] &&
+            loginForm.controls['password'].touched
+          )
+        "
+        [errorMessage]="'login.password_required' | translate"
+      />
+      <app-button
+        class="flex flex-1"
+        [label]="'login.submit' | translate"
+        type="submit"
+        [isDisabled]="!loginForm.valid"
+        [isLoading]="isLoggingIn()"
+      ></app-button>
+    </form>
+  </div>
+</main>

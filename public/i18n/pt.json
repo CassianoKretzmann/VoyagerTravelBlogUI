@@ -1,0 +1,67 @@
+{
+  "header": {
+    "links": {
+      "section": "Links de navegação",
+      "recent_posts": "Recentes",
+      "relevant_posts": "Relevantes",
+      "home_page": "Página inicial"
+    },
+    "user_menu": {
+      "section": "Menu de usuário",
+      "open_menu": "Botão que aciona o menu de usuário",
+      "profile": "Perfil",
+      "logout": "Sair"
+    },
+    "auth_menu": {
+      "section": "Cadastre-se ou entre",
+      "login": "Entrar"
+    },
+    "locale": {
+      "label": "Selecione o idioma do site"
+    }
+  },
+  "comment_list": {
+    "no_comments": "Nenhum comentário ainda.",
+    "single_comment": "1 Comentário",
+    "many_comments": "{{count}} Comentários"
+  },
+  "post_list": {
+    "load_error": "Falha ao carregar lista de postagens"
+  },
+  "post_item": {
+    "posted_by": "Publicado por",
+    "posted_at": "Publicado em {{date}}",
+    "load_error": "Error ao carregar postagem"
+  },
+  "login": {
+    "section": "Formulário de login",
+    "heading": "Login",
+    "username": "Usuário",
+    "password": "Senha",
+    "submit": "Entrar",
+    "username_required": "Usuário obrigatório",
+    "password_required": "Senha obrigatória",
+    "auth": {
+      "error": "Falha ao logar"
+    }
+  },
+  "profile": {
+    "name": "Nome",
+    "email": "Email",
+    "username": "Usuário",
+    "created_at": "Criado em",
+    "submit": "Salvar",
+    "name_required": "Nome obrigatório",
+    "email_required": "Email obrigatório",
+    "updateSuccess": "Perfil atualizado com sucesso",
+    "updateError": "Falha ao atualizar perfil",
+    "load_error": "Error ao carregar perfil"
+  },
+  "footer": {
+    "copyright": "© 2020 Todos os direitos reservados."
+  },
+  "logout": {
+    "error": "Falha ao deslogar",
+    "success": "Deslogado com sucesso"
+  }
+}
